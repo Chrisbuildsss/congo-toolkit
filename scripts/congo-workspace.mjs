@@ -41,7 +41,7 @@ export const WORKSPACE_USAGE = `Usage: gocongo workspace [open|canvas|context|co
   --timeout SECONDS    How long poll waits (default 1800)
   --json               JSON output
 
-Browsing and reference screenshots are free. Downloading source uses your Congo Library subscription ($30/month).`;
+Browsing and reference screenshots are free. Downloading source uses your Congo Library subscription ($29.99/month).`;
 
 // ---------------------------------------------------------------- paths and small helpers
 
@@ -218,7 +218,7 @@ export function createCatalog({origin, cacheDir, fetchImpl = fetch} = {}) {
         }
         saved.push({title: w.title, app: w.app ? {id: w.app.id, name: w.app.name} : null, inspiredBy: w.app?.inspiredBy ? {name: w.app.inspiredBy, url: w.app.inspiredByUrl} : null,
           route: w.route ?? null, file, image: origin + url.pathname, galleryUrl: w.url ?? null,
-          code: {url: w.url ?? null, install: w.wholeApp ? `npx gocongo create ${w.app?.id ?? w.id}` : `npx gocongo add ${w.id}`, access: 'Congo Library subscription ($30 USD/month)'}});
+          code: {url: w.url ?? null, install: w.wholeApp ? `npx gocongo create ${w.app?.id ?? w.id}` : `npx gocongo add ${w.id}`, access: 'Congo Library subscription ($29.99 USD/month)'}});
       }
       const indexFile = path.join(dir, REFERENCE_INDEX), index = readJson(indexFile, null);
       const kept = (Array.isArray(index?.screens) ? index.screens : []).filter(s => !saved.some(n => n.file === s?.file));

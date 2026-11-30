@@ -28,23 +28,9 @@ A screen package holds `<app>/screens/<id>.tsx` (the entry: import its default e
 When a command fails, show its message as written and act on it:
 
 - "Sign in required. Run `congo login`.": offer `npx gocongo login`.
-- "Source needs an active Congo subscription ($30/month): https://gocongo.ai/pricing": show it verbatim. The reference pictures and previews stay usable; build without the source.
+- "Source needs Congo Library ($29.99/month): https://gocongo.ai/pricing": show it verbatim. The reference pictures and previews stay usable; build without the source.
 - Terms or phone verification: show the link; the user completes it on the website, then you retry.
 - "Too many free reference requests": wait a minute, then retry once.
-
-## Where Congo helps
-
-**A new product or a whole new surface:** start from the Congo app that does the closest job. A real, finished app adapted to the user's product beats an invented design.
-
-1. Pick the closest app. `npx gocongo templates --json` lists every app with its description and categories. Match on what the product does (its job, its users, its core objects and workflows), never on words in screen titles; look at its screens with `npx gocongo references --app <app-id>` when you need to.
-2. Say what you are about to do, in one line: the app and why it fits, and that installing it uses the user's Congo subscription. Without a subscription, build from the app's reference pictures instead and say so.
-3. Install it and adapt it (below). One result by default; several directions only when the user asks.
-
-**Adding a screen to an existing project:** check the project and its identified base app first. Search the broader catalog when those have no suitable fit. Open the actual pictures that inform your choice.
-
-**One element a Congo screen already does well:** take that piece from a scratch install and rebuild it in the project's code and tokens rather than writing it from nothing.
-
-**Critique:** when a finding would land harder with a working counterpart, cite how a Congo screen handles the same job, with its app and screen name.
 
 ## After installing
 

@@ -11,13 +11,13 @@ import net from 'node:net';
 import {spawn} from 'node:child_process';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export const safeRelative=p=>typeof p==='string'&&p.length<1024&&!/[\\:\x00-\x1f]/.test(p)&&p.split('/').every(s=>s&&s!=='.'&&s!=='..'&&!/[. ]$/.test(s)&&!/^\.(?:git|env|codex|agents)(?:\.|$)/i.test(s)&&!/^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(s));
-export const CLI_VERSION='0.6.1';
+export const CLI_VERSION='0.6.4';
 export const DEFAULT_REGISTRY='https://gocongo.ai';
 const USAGE=`Congo ${CLI_VERSION}
 Usage: congo COMMAND [options]
 
   workspace            Open Explore or show reference directions in Canvas
-  skills               Install Congo and Congo Brainstorm for Claude Code, Codex or Cursor
+  skills               Install the Congo skill (frankenstein, brainstorm, wire) for Claude Code, Codex or Cursor
   login                Sign in in your browser
   logout               Revoke and remove this registry's saved sign-in
   whoami               Show your signed-in account and source subscription
@@ -59,7 +59,7 @@ Examples:
   congo references "pricing page"
   congo references --app bounced --out references/bounced
 
-Browsing, search and reference screenshots are free. Source requires a Congo subscription ($30/month).
+Browsing, search and reference screenshots are free. Source requires Congo Library ($29.99/month).
 CI and automation can still supply CONGO_LIBRARY_TOKEN through a secret manager.
 Help: https://gocongo.ai/guides/docs/cli`;
 async function exists(p){try{return await lstat(p);}catch(e){if(e.code==='ENOENT')return null;throw e;}}
@@ -220,7 +220,7 @@ async function httpFailure(response,origin) {
  let body;try{body=await response.json();}catch{}
  if(response.status===401)return Error('Sign in required. Run `congo login`'+(origin!==DEFAULT_REGISTRY?' --registry '+origin:'')+'.');
  if(body?.code==='terms_acceptance_required')return Error('Review the current Congo Terms before retrieving source: '+origin+'/source-access. Then retry this command.');
- if(response.status===402)return Error('Source needs an active Congo subscription ($30/month): '+origin+'/pricing');
+ if(response.status===402)return Error('Source needs Congo Library ($29.99/month): '+origin+'/pricing');
  if(response.status===429)return Error((typeof body?.message==='string'?oneLine(body.message):'Too many requests')+(Number.isSafeInteger(body?.retryAfter)?' (retry in '+body.retryAfter+' s)':'')+'.');
  if(response.status===403&&/phone/i.test(body?.message??body?.error??''))return Error('Verify your phone number in your Congo Profile: '+origin+'/account?classic=profile. Then retry this command.');
  if(['invalid_grant','invalid_token','invalid_client'].includes(body?.error))return Error('Your sign-in expired or was revoked. Run `congo login` again.');
