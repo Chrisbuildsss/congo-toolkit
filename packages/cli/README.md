@@ -2,7 +2,7 @@
 
 Find an app, sign in in your browser and start from its editable source.
 Congo offers app screens and full templates. Browsing and search are free;
-source needs a $30 USD/month subscription and current source terms.
+source needs Congo Library ($29.99 USD/month) and current source terms.
 
 Requires Node.js 22.20.0 or later. No runtime dependencies or install scripts.
 
@@ -38,15 +38,16 @@ with Ctrl+C before running more commands.
 ## Use Congo with your AI
 
 Run `npx gocongo skills` for Claude Code, Codex or Cursor and start a new chat.
-Ask naturally. “Add a Handbooks page to my Minus app” uses **Congo** to inspect
-the project and find a fitting screen. “What could I build from the Congo
-catalog?” uses **Congo Brainstorm** to research ideas grounded in working apps.
+Ask naturally. “Add a settings page to my app” uses **Congo** to find fitting
+screens across the Library. Its commands take over when a request needs them:
+**brainstorm** for what to build (“What could I build for dental offices?”),
+**frankenstein** for combining the best parts of several apps, and **wire** for
+making an interface actually work. `/congo-brainstorm`, `/congo-frankenstein`
+and `/congo-wire` open a command directly.
 
 Run `npx gocongo workspace` to browse Explore. Select an app or a screen and
-say “Use my Congo selection.” When you ask for design options, your AI can show
-them in Canvas with the original Congo references and what it would adapt.
-Choose a direction, then ask your AI to build it. Screenshots are free.
-Editable source uses the existing Library subscription.
+say “Use my Congo selection.” Screenshots are free. Editable source uses the
+existing Library subscription.
 
 ## Your account
 

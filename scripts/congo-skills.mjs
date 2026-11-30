@@ -1,5 +1,6 @@
-// `gocongo skills`: installs /congo and /congo-brainstorm for the
-// person's own AI: Claude Code (~/.claude/skills), Codex (~/.agents/skills) or Cursor (~/.cursor/skills).
+// `gocongo skills`: installs /congo (with its frankenstein, brainstorm and wire commands) and the
+// /congo-brainstorm, /congo-wire and /congo-frankenstein shortcuts for the person's own AI:
+// Claude Code (~/.claude/skills), Codex (~/.agents/skills) or Cursor (~/.cursor/skills).
 // Existing copies are moved to a dated backup beside the skills folder first, never deleted.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -7,7 +8,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-export const SKILLS = ['congo', 'congo-brainstorm'];
+export const SKILLS = ['congo', 'congo-brainstorm', 'congo-wire', 'congo-frankenstein'];
 const RETIRED_SKILLS = ['congo-redesign', 'congo-ideas', 'congo-compete'];
 export const TOOLS = {
   claude: {label: 'Claude Code', root: '.claude'},
@@ -17,8 +18,11 @@ export const TOOLS = {
 export const SKILLS_USAGE = `Usage: gocongo skills [--claude] [--codex] [--cursor] [--all] [--json]
 
 Installs the Congo skills for your own AI:
-/congo             Build or redesign a frontend
-/congo-brainstorm  Brainstorm what to build using the Congo Library
+/congo              Build or redesign a frontend with the Congo Library
+                    (commands: frankenstein, brainstorm, wire)
+/congo-frankenstein Shortcut to /congo frankenstein: build from the best parts of several apps
+/congo-brainstorm   Shortcut to /congo brainstorm: work out what to build
+/congo-wire         Shortcut to /congo wire: make a frontend actually work
   --claude   Claude Code (~/.claude/skills)
   --codex    Codex (~/.agents/skills)
   --cursor   Cursor (~/.cursor/skills)
@@ -85,5 +89,5 @@ export async function installSkillsCommand(argv = []) {
     console.log(`${row.label}: installed /${SKILLS.join(', /')} in ${row.skills}`);
     if (row.backedUp.length) console.log(`  Earlier copies moved to ${path.dirname(row.backedUp[0])}`);
   }
-  console.log('Start a new chat in your AI, then try /congo. Browsing and reference pictures are free; the code needs the Congo Library ($30/month).');
+  console.log('Start a new chat in your AI, then try /congo, or /congo-wire to make an app work. Browsing and reference pictures are free; the code needs Congo Library ($29.99/month).');
 }
