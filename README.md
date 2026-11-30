@@ -51,23 +51,21 @@ The selected implementation is then adapted to your app’s existing design, nav
 
 **Use what you have. Find what you need. Adapt it to your project.**
 
-### Explore ideas visually with Canvas
+### Combine the best parts with Frankenstein
 
-Not every request needs to turn into code immediately.
+Some requests are bigger than any single app.
 
 For example:
 
-> Show me a few different approaches for adding a marketplace to my app.
+> Turn this into a client portal: projects on a board like Linear’s, with proposals, contracts and invoices like HoneyBook’s.
 
-Your agent can find suitable Congo references and bring them into Canvas, a local visual whiteboard for exploring ideas.
+Your agent searches for each part of the request across every app in Congo, picks the versions that work best together, and combines them into one product with one look, one navigation and shared data.
 
-Compare UI templates, review proposed adaptations, and choose the direction you prefer.
+When there’s a real choice to make, it shows you the options in the chat, with a link to each screen.
 
 You can also browse the library yourself in Explore and select references for your agent to use.
 
-When you’re ready, continue building in your existing AI conversation.
-
-### Discover what to build with Congo Brainstorm
+### Discover what to build with Brainstorm
 
 Congo can also help you explore business and product opportunities based on the apps in its library.
 
@@ -83,11 +81,21 @@ Your agent can examine the available app clones, research their markets, and ide
 
 Explore competing products, brainstorm differentiated ideas, and identify which Congo resources could help you build them.
 
+### Make it work with Wire
+
+A finished interface still needs to save data, sign people in and take payments.
+
+For example:
+
+> My contact form doesn’t do anything. Make it actually save submissions.
+
+Your agent reads the project, asks a few questions with a recommended answer for each, then connects the app to your own accounts and services and tests that every feature works.
+
 ---
 
 ## The skills
 
-Congo Toolkit includes two skills designed to work with your existing coding agent.
+Congo Toolkit includes one main skill, Congo, with three commands: Frankenstein, Brainstorm and Wire. Your agent uses them on its own when a request calls for them, and each command also has a shortcut you can type.
 
 ### Congo
 
@@ -104,17 +112,31 @@ It guides your agent to:
 - Adapt screens, components, and source code to fit your application’s requirements.
 - Combine references from different applications when useful.
 - Preserve the project’s existing design language and functionality.
-- Use Canvas to present references, ideas, or alternatives when that helps the task.
+- Show real alternatives in the chat, with a link to each screen, when there’s a choice to make.
 
 The skill can be useful for new applications, feature development, redesigns, and everyday frontend work.
 
 [View the Congo skill](packages/cli/skills/congo/SKILL.md)
 
-### Congo Brainstorm
+### Frankenstein
+
+**Build from the best parts of several apps.**
+
+Frankenstein helps your AI build a request no single app covers, from the best parts of several. It can:
+
+- Search for each part of the request across every app in the library.
+- Choose parts that work well together, not just the best part for each job.
+- Take a whole screen, one component or a single interaction, at whatever size the work needs.
+- Make the parts one product: one look, one navigation, one name for each thing, and shared data.
+- Test the combined result from start to finish.
+
+Shortcut: `/congo-frankenstein` · [View Frankenstein](packages/cli/skills/congo/reference/frankenstein.md)
+
+### Brainstorm
 
 **Turn existing app clones into new product opportunities.**
 
-Congo Brainstorm helps your AI explore what’s possible to build from the applications in the Congo library.
+Brainstorm helps your AI explore what’s possible to build from the applications in the Congo library.
 
 It can:
 
@@ -122,12 +144,26 @@ It can:
 - Research existing products, competitors, and customer problems.
 - Identify underserved markets and specialized use cases.
 - Brainstorm alternative products based on existing templates.
-- Use Canvas to compare concepts and supporting references.
+- Research the real companies behind Congo’s apps to find angles a competing product could take.
 - Connect an idea to the Congo templates and screens that could help build it.
 
-When you’re ready to start building, Congo Brainstorm works alongside the main Congo skill to carry the selected concept into implementation.
+When you’re ready to start building, Brainstorm carries the selected concept into the build.
 
-[View Congo Brainstorm](packages/cli/skills/congo-brainstorm/SKILL.md)
+Shortcut: `/congo-brainstorm` · [View Brainstorm](packages/cli/skills/congo/reference/brainstorm.md)
+
+### Wire
+
+**Make an interface actually work.**
+
+Wire helps your AI turn a frontend into a working app with your own accounts. It can:
+
+- Read the project and find what is only for show.
+- Ask a few questions, with a recommended answer for each.
+- Connect data, sign-in, payments and other services using your own accounts.
+- Write a short spec for your approval before wiring a whole app.
+- Follow each service’s public documentation and test every feature.
+
+Shortcut: `/congo-wire` · [View Wire](packages/cli/skills/congo/reference/wire.md)
 
 ## Getting started
 
@@ -155,11 +191,11 @@ Try asking:
 
 > Find business opportunities using the app clones in Congo.
 
-The skills are designed to be recognized for relevant requests by compatible coding agents, although automatic activation depends on the agent. You can also invoke them directly.
+The skills are designed to be recognized for relevant requests by compatible coding agents, although automatic activation depends on the agent. You can also invoke them directly with `/congo`, or open a command with `/congo-frankenstein`, `/congo-brainstorm` or `/congo-wire`.
 
-## Explore and Canvas
+## Explore
 
-Congo Toolkit includes a local workspace for browsing the library and reviewing ideas visually.
+Congo Toolkit includes a local workspace for browsing the library.
 
 Open it with:
 
@@ -170,10 +206,6 @@ npx gocongo@latest workspace
 Explore provides access to Congo’s catalog of app clones, screens, screenshots, and previews.
 
 Browse the library, select resources, and let your agent know when you want to use them.
-
-Canvas is a visual workspace where your agent can organize references, explain potential adaptations, and present different approaches for comparison.
-
-You can review the options and choose what to build without first generating multiple implementations.
 
 Your AI conversation stays in Claude Code, Codex, or Cursor.
 
@@ -187,7 +219,7 @@ Your coding agent can use those references with your existing project and its ow
 
 If you want to use the actual source code from Congo’s UI templates and app clones, the Congo Library subscription provides authorized access to available source packages and templates.
 
-**Congo Library: $30/month.**
+**Congo Library: $29.99/month.**
 
 [Explore Congo](https://gocongo.ai/websites) · [View pricing](https://gocongo.ai/pricing)
 
